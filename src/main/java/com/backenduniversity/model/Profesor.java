@@ -1,10 +1,15 @@
 package com.backenduniversity.model;
 
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Profesor {
@@ -22,7 +27,17 @@ public class Profesor {
 	private String correoElectronico;
 	@Column(name = "telefono")
 	private String telefono;
+	@OneToMany(mappedBy = "profe", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<Curso> cursos;
 	
+	public List<Curso> getCursos() {
+		return cursos;
+	}
+
+	public void setCursos(List<Curso> cursos) {
+		this.cursos = cursos;
+	}
+
 	public Profesor() {
 		
 	}
