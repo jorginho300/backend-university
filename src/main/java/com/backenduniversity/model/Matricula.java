@@ -23,6 +23,14 @@ public class Matricula {
 	@ManyToOne
 	@JoinColumn(name = "id_estudiante")
 	private Estudiante estudiantes;
+	public Estudiante getEstudiantes() {
+		return estudiantes;
+	}
+
+	public void setEstudiantes(Estudiante estudiantes) {
+		this.estudiantes = estudiantes;
+	}
+
 	@ManyToOne
 	@JoinColumn(name = "id_curso")
 	private Curso cursos;

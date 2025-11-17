@@ -28,16 +28,8 @@ public class Estudiante {
 	private String correoElectronico;
 	@Column(name = "telefono")
 	private String telefono;
-	@OneToMany(mappedBy = "estudiantes", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-	private List<Matricula> matriculas;
-	public List<Matricula> getMatriculas() {
-		return matriculas;
-	}
-	public void setMatriculas(List<Matricula> matriculas) {
-		this.matriculas = matriculas;
-	}
-	public Estudiante() {
 
+	public Estudiante() {
 	}
 	public Estudiante(long id, String nombre, String apellido, LocalDate fechaNacimiento, String correoElectronico,
 			String telefono) {
